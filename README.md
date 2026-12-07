@@ -15,6 +15,10 @@
 
 - **Кэш и фильтрация.** [CacheTrait](examples/app/Services/Traits/CacheTrait.php) ограничивает размер записей и умеет выполнить запрос напрямую при недоступности Redis. [Тесты кэша](examples/tests/Unit/Services/Cache/CacheTraitSizeGuardTest.php) проверяют ограничения. [Filterable](examples/app/Repositories/Traits/Filterable.php) связывает фильтр с запросом Eloquent.
 - **Экспорт.** [XLSX для сверки эквайринга](examples/app/Services/Finance/AcquiringReconciliationExportService.php) и формирование XML 1С EnterpriseData через [MessageBuilder](examples/app/Services/OneC/EnterpriseData/Builders/MessageBuilder.php) и [DocDocumentBuilder](examples/app/Services/OneC/EnterpriseData/Builders/DocDocumentBuilder.php). [Тесты XML](examples/tests/Unit/Services/OneC/EnterpriseData/Builders) проверяют структуру и пространства имён.
-- **Проверки импорта.** [Тесты парсера](examples/tests/Unit/Services/BankStatementImport/BankStatementExcelParserTest.php) создают XLSX в ходе теста, затем проверяют разбор строк и форматов дат.
+## Тесты
 
-Папка [`examples/`](examples) содержит выбранные файлы приложения и тесты. Для запуска связанных сценариев требуется окружение исходной ERP. [Первая версия подборки](https://github.com/trumart/example-code/blob/df123d3e27043c00321ff941a451410a55b4fde8/README.md) содержит примеры инкассации, обработки заказа после создания и разбора чеков из почты.
+- [Импорт и распределение операций](examples/tests/Feature/BankTransactionImport/BankTransactionDistributionTest.php) проверяет, что повторный импорт не создаёт дубликатов, а ошибка при создании распределённой записи откатывает операцию и позволяет продолжить импорт следующих строк.
+- [Фильтрация типов цен](examples/tests/Unit/Filters/PriceType/PriceTypeFilterTest.php) проверяет поиск без учёта регистра, фильтрацию по нескольким ID и сочетание условий.
+- [Парсер банковской выписки](examples/tests/Unit/Services/BankStatementImport/BankStatementExcelParserTest.php) проверяет разбор строк и дат на XLSX, собранном в ходе теста.
+
+Все тесты находятся в [`examples/tests/`](examples/tests). Для запуска требуется окружение исходной ERP.
