@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog>
+    <shop>
+        <name>Демонстрационный поставщик</name>
+        <offers>
+            <offer id="DEMO-01" available="true">
+                <name>Лампа настольная</name>
+                <price>2490.50</price>
+                <param name="Материал">Сталь</param>
+                <param name="Цвет">Белый</param>
+                <param name="Цвет">Серый</param>
+                <param name="Высота" unit="см">42</param>
+            </offer>
+            <offer available="true">
+                <name>Позиция без кода</name>
+                <price>900</price>
+            </offer>
+            <offer id="DEMO-02" available="false">
+                <name>Подставка для лампы</name>
+                <price>790</price>
+            </offer>
+        </offers>
+    </shop>
+</yml_catalog>
